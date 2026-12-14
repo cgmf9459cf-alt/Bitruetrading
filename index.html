@@ -41,134 +41,17 @@
         }
     </script>
 
-    <style>
-        :root {
-            --bg-main: #070B16;
-            --bg-card: rgba(14, 21, 40, 0.94);
-            --bg-sub: rgba(21, 32, 59, 0.96);
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: #F8FAFC;
-            background-image:
-                radial-gradient(circle at 12% 6%, rgba(6, 182, 212, 0.16) 0%, transparent 38%),
-                radial-gradient(circle at 88% 10%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
-                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.10) 0%, transparent 45%);
-            background-attachment: fixed;
-            padding-bottom: 88px;
-            overflow-x: hidden;
-            transition: background-color 0.25s ease;
-        }
-
-        .glass-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(56, 189, 248, 0.18);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-        }
-
-        .sub-surface {
-            background: var(--bg-sub);
-            border: 1px solid rgba(99, 102, 241, 0.22);
-            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .sub-surface:hover {
-            border-color: rgba(245, 158, 11, 0.52);
-            transform: translateY(-1px);
-        }
-
-        .hero-aurora {
-            background: linear-gradient(135deg, #0E1730 0%, #17153B 50%, #0D2538 100%);
-            border: 1px solid rgba(6, 182, 212, 0.32);
-            position: relative;
-            overflow: hidden;
-        }
-
-        @keyframes orbitSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        @keyframes orbitCounterSpin {
-            0% { transform: rotate(360deg); }
-            100% { transform: rotate(0deg); }
-        }
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 16px rgba(6, 182, 212, 0.35); }
-            50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.55); }
-        }
-        @keyframes marqueeScroll {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .orbit-ring-cw { animation: orbitSpin 26s linear infinite; }
-        .orbit-ring-cw .orbit-badge { animation: orbitCounterSpin 26s linear infinite; }
-        .orbit-ring-ccw { animation: orbitCounterSpin 34s linear infinite; }
-        .orbit-ring-ccw .orbit-badge { animation: orbitSpin 34s linear infinite; }
-        .glow-ring { animation: pulseGlow 3.5s ease-in-out infinite; }
-
-        .winners-marquee-track {
-            display: flex;
-            width: max-content;
-            animation: marqueeScroll 38s linear infinite;
-        }
-        .winners-marquee-track:hover { animation-play-state: paused; }
-
-        .bottom-nav-bar {
-            background: rgba(9, 14, 28, 0.98);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-top: 1px solid rgba(56, 189, 248, 0.2);
-            box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
-        }
-
-        .bottom-tab-item { color: #94A3B8; transition: all 0.18s ease; }
-        .bottom-tab-item:hover { color: #F8FAFC; }
-        .bottom-tab-item.active { color: #F59E0B; }
-        .bottom-tab-item.active svg {
-            stroke: #F59E0B;
-            filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.45));
-        }
-
-        input[type=range] { -webkit-appearance: none; background: transparent; }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 16px;
-            width: 16px;
-            border-radius: 50%;
-            background: #F59E0B;
-            cursor: pointer;
-            margin-top: -5.5px;
-            box-shadow: 0 0 10px rgba(245, 158, 11, 0.75);
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 5px;
-            background: #1E2942;
-            border-radius: 999px;
-        }
-
-        ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: #070B16; }
-        ::-webkit-scrollbar-thumb { background: #233258; border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
-    </style>
+    <!-- Extracted Stylesheet -->
+    <link rel="stylesheet" href="./styles.css">
 </head>
 <body class="antialiased selection:bg-gold selection:text-navyDeep">
 
-    <!-- Toast Notification Container (Strictly pointer-events-none so it never blocks clicks) -->
+    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-16 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
-    <!-- ===================================================================== -->
-    <!-- TOP HEADER BAR (No US Clock, No Back Arrow, International Languages)  -->
-    <!-- ===================================================================== -->
+    <!-- TOP HEADER BAR -->
     <header class="sticky top-0 z-40 glass-card border-b border-cyanPulse/20">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-            
-            <!-- Left: Bitrue Vivid Gradient Logo + Live Badge -->
             <div class="flex items-center gap-2.5 sm:gap-4">
                 <button type="button" data-tab="home" class="flex items-center gap-2.5 text-left focus:outline-none">
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyanPulse via-violetGlow to-gold p-[1.5px] glow-ring">
@@ -190,7 +73,6 @@
                     </div>
                 </button>
 
-                <!-- Compact Live BTC Price Badge (~$41,850) -->
                 <button type="button" data-pair-jump="BTC/USDT" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navyDeep/90 border border-gold/30 hover:border-gold transition">
                     <span class="text-[11px] font-bold text-gold">BTC/USDT</span>
                     <span id="header-btc-price" class="text-xs font-mono font-extrabold text-white">$41,850.00</span>
@@ -198,7 +80,6 @@
                 </button>
             </div>
 
-            <!-- Right: International Language Selector + Customer Service -->
             <div class="flex items-center gap-2">
                 <div class="relative">
                     <select id="language-selector" aria-label="Language" class="appearance-none bg-navyDeep hover:bg-navySub border border-navyBorder rounded-xl pl-2.5 pr-6 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus:border-gold cursor-pointer">
@@ -222,26 +103,18 @@
             </div>
         </div>
 
-        <!-- LIVE CONTINUOUS SCROLLING US WINNERS TICKER -->
         <div id="winners-ticker-bar" class="bg-gradient-to-r from-navyDeep via-[#111C38] to-navyDeep border-t border-cyanPulse/20 py-1.5 overflow-hidden">
             <div id="us-winners-marquee" class="winners-marquee-track items-center gap-6 px-4 text-[11px]"></div>
         </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- MAIN 5-TAB WORKSPACE CONTAINER                                        -->
-    <!-- ===================================================================== -->
+    <!-- MAIN 5-TAB WORKSPACE CONTAINER -->
     <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4">
 
-        <!-- ================================================================= -->
-        <!-- VIEW 1: HOME TAB                                                  -->
-        <!-- ================================================================= -->
+        <!-- VIEW 1: HOME TAB -->
         <section id="view-home" class="space-y-4">
-
-            <!-- Vivid Hero Banner with Orbiting Multi-Coin Stage + $0.00 Initial Balance -->
             <div class="hero-aurora rounded-2xl p-4 sm:p-6 shadow-2xl">
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-                    
                     <div class="lg:col-span-6 space-y-3">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyanPulse/15 border border-cyanPulse/35 text-cyan-300 text-[11px] font-bold">
                             <span class="w-2 h-2 rounded-full bg-emeraldBull animate-ping"></span>
@@ -251,4 +124,933 @@
                             Next-Generation Crypto, Forex & Cloud Mining Ecosystem
                         </h1>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="hero_sub">
-                            Deposit crypto assets, trade high-yield fixed-duration contracts, earn daily ASIC mining rewards, and access instant
+                            Deposit crypto assets, trade high-yield fixed-duration contracts, earn daily ASIC mining rewards, and access instant loans.
+                        </p>
+                        <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                            <button type="button" data-action="auth" id="home-auth-cta" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold via-amber-400 to-orange-500 text-navyDeep font-extrabold text-xs hover:brightness-110 transition shadow-lg shadow-gold/25">
+                                <i class="fa-solid fa-user-plus mr-1.5"></i> Log In / Register
+                            </button>
+                            <button type="button" data-tab="trade" class="px-4 py-2.5 rounded-xl bg-cyanPulse/15 hover:bg-cyanPulse/25 text-cyan-200 border border-cyanPulse/40 font-bold text-xs transition">
+                                <i class="fa-solid fa-chart-line mr-1.5 text-cyanPulse"></i> Live Trade Terminal
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <div class="relative min-h-[260px] sm:min-h-[280px] flex items-center justify-center">
+                            <div id="orbiting-coins-layer" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div class="w-[250px] h-[250px] sm:w-[276px] sm:h-[276px] rounded-full border border-dashed border-cyanPulse/25 relative orbit-ring-cw">
+                                    <div class="orbit-badge absolute -top-4 left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-gradient-to-br from-amber-300 via-gold to-orange-600 text-navyDeep flex items-center justify-center font-black text-sm shadow-lg shadow-gold/40 border border-white/40"><i class="fa-brands fa-bitcoin"></i></div>
+                                    <div class="orbit-badge absolute -bottom-4 left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-gradient-to-br from-indigo-300 via-violet-500 to-purple-700 text-white flex items-center justify-center font-black text-sm shadow-lg shadow-violet-500/40 border border-white/40"><i class="fa-brands fa-ethereum"></i></div>
+                                    <div class="orbit-badge absolute top-1/2 -left-4 -translate-y-1/2 w-9 h-9 rounded-full bg-gradient-to-br from-cyan-300 via-teal-400 to-emerald-600 text-navyDeep flex items-center justify-center font-black text-sm shadow-lg shadow-cyanPulse/40 border border-white/40"><i class="fa-solid fa-sun"></i></div>
+                                    <div class="orbit-badge absolute top-1/2 -right-4 -translate-y-1/2 w-9 h-9 rounded-full bg-gradient-to-br from-sky-300 via-blue-500 to-indigo-700 text-white flex items-center justify-center font-black text-xs shadow-lg shadow-blue-500/40 border border-white/40">XRP</div>
+                                </div>
+                                <div class="w-[214px] h-[214px] sm:w-[234px] sm:h-[234px] rounded-full border border-violetGlow/20 absolute orbit-ring-ccw">
+                                    <div class="orbit-badge absolute top-3 left-3 w-7 h-7 rounded-full bg-gradient-to-br from-yellow-300 to-amber-600 text-navyDeep flex items-center justify-center font-black text-[10px] shadow-md">BNB</div>
+                                    <div class="orbit-badge absolute top-3 right-3 w-7 h-7 rounded-full bg-gradient-to-br from-emerald-300 to-teal-600 text-navyDeep flex items-center justify-center font-black text-[9px] shadow-md">USDT</div>
+                                    <div class="orbit-badge absolute bottom-3 left-3 w-7 h-7 rounded-full bg-gradient-to-br from-blue-300 to-blue-700 text-white flex items-center justify-center font-black text-[9px] shadow-md">ADA</div>
+                                    <div class="orbit-badge absolute bottom-3 right-3 w-7 h-7 rounded-full bg-gradient-to-br from-rose-400 to-red-700 text-white flex items-center justify-center font-black text-[9px] shadow-md">AVAX</div>
+                                </div>
+                            </div>
+
+                            <div class="relative z-10 glass-card rounded-2xl p-4 sm:p-5 border border-gold/40 w-full max-w-[295px] text-center shadow-2xl">
+                                <div class="flex items-center justify-center gap-1.5 mb-1">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Balance</span>
+                                    <span id="home-balance-status-pill" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-300 font-bold">UNFUNDED</span>
+                                </div>
+                                <p id="home-total-balance" class="text-2xl sm:text-3xl font-mono font-extrabold text-white">$0.00</p>
+                                <p id="home-total-pnl" class="text-[11px] font-mono font-semibold text-slate-400 mt-0.5">Deposit funds to start trading</p>
+                                <div class="grid grid-cols-2 gap-2 mt-3.5">
+                                    <button type="button" data-action="deposit" class="py-2 rounded-xl bg-gradient-to-r from-emeraldBull to-teal-500 hover:brightness-110 text-navyDeep font-extrabold text-xs transition shadow-md shadow-emeraldBull/20">
+                                        <i class="fa-solid fa-qrcode mr-1"></i> Deposit
+                                    </button>
+                                    <button type="button" data-action="convert" class="py-2 rounded-xl bg-navySub hover:bg-navyBorder text-gold border border-gold/35 font-bold text-xs transition">
+                                        <i class="fa-solid fa-arrows-rotate mr-1"></i> Convert
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4">
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                    <button type="button" data-action="deposit" id="qa-deposit" class="sub-surface rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldBull/25 to-teal-500/10 border border-emeraldBull/30 text-emeraldBull group-hover:scale-105 transition flex items-center justify-center text-base"><i class="fa-solid fa-qrcode"></i></div>
+                        <span class="text-xs font-bold text-slate-100" data-i18n="act_deposit">Deposit</span>
+                    </button>
+                    <button type="button" data-action="withdraw" id="qa-withdraw" class="sub-surface rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanPulse/25 to-blue-500/10 border border-cyanPulse/30 text-cyanPulse group-hover:scale-105 transition flex items-center justify-center text-base"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <span class="text-xs font-bold text-slate-100" data-i18n="act_withdraw">Withdraw</span>
+                    </button>
+                    <button type="button" data-action="convert" id="qa-convert" class="sub-surface rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold/25 to-amber-500/10 border border-gold/30 text-gold group-hover:scale-105 transition flex items-center justify-center text-base"><i class="fa-solid fa-arrows-rotate"></i></div>
+                        <span class="text-xs font-bold text-slate-100" data-i18n="act_convert">Convert</span>
+                    </button>
+                    <button type="button" data-action="mining" id="qa-mining" class="sub-surface rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violetGlow/25 to-purple-500/10 border border-violetGlow/30 text-violet-300 group-hover:scale-105 transition flex items-center justify-center text-base"><i class="fa-solid fa-microchip"></i></div>
+                        <span class="text-xs font-bold text-slate-100" data-i18n="act_mining">Cloud Mining</span>
+                    </button>
+                    <button type="button" data-action="loan" id="qa-loan" class="sub-surface rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500/25 to-amber-500/10 border border-orange-400/30 text-orange-300 group-hover:scale-105 transition flex items-center justify-center text-base"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                        <span class="text-xs font-bold text-slate-100" data-i18n="act_loan">Instant Loan</span>
+                    </button>
+                    <button type="button" data-action="kyc" id="qa-kyc" class="sub-surface rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500/25 to-rose-500/10 border border-pink-400/30 text-pink-300 group-hover:scale-105 transition flex items-center justify-center text-base"><i class="fa-solid fa-id-card"></i></div>
+                        <span class="text-xs font-bold text-slate-100" data-i18n="act_kyc">KYC Verify</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <button type="button" data-action="mining" class="glass-card rounded-2xl p-4 sm:p-5 text-left hover:border-cyanPulse/50 transition group w-full">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyanPulse/25 to-violetGlow/20 border border-cyanPulse/35 text-cyanPulse flex items-center justify-center text-xl group-hover:scale-105 transition"><i class="fa-solid fa-server"></i></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-cyanPulse transition" data-i18n="mining_hub">Cloud Mining Center</h3>
+                                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emeraldBull/15 text-emeraldBull font-bold">Up to 420 TH/s</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Rent ASIC hashpower & claim daily USDT mining payouts</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:text-cyanPulse group-hover:translate-x-1 transition"></i>
+                    </div>
+                </button>
+
+                <button type="button" data-action="loan" class="glass-card rounded-2xl p-4 sm:p-5 text-left hover:border-gold/50 transition group w-full">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold/25 to-amber-500/15 border border-gold/35 text-gold flex items-center justify-center text-xl group-hover:scale-105 transition"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-gold transition" data-i18n="loan_hub">Instant Crypto Loan</h3>
+                                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-gold/15 text-gold font-bold">0.8% APR</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Borrow instant USDT liquidity without selling your crypto</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:text-gold group-hover:translate-x-1 transition"></i>
+                    </div>
+                </button>
+            </div>
+
+            <div id="home-hot-movers-section">
+                <div class="flex items-center justify-between mb-2.5 px-1">
+                    <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-fire text-gold"></i>
+                        <span data-i18n="hot_markets">Quick Market Movers</span>
+                    </h2>
+                    <button type="button" data-tab="market" class="text-xs font-bold text-gold hover:underline">
+                        View All Coins <i class="fa-solid fa-chevron-right text-[10px] ml-0.5"></i>
+                    </button>
+                </div>
+                <div id="home-hot-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: MARKET TAB -->
+        <section id="view-market" class="hidden space-y-4">
+            <div class="glass-card rounded-2xl p-4 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-navyBorder">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-white" data-i18n="market_overview">Global Live Cryptocurrency & Forex Markets</h2>
+                        <p class="text-xs text-slate-400">Real-time prices synchronized across Markets, Trade Chart & My Assets</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center gap-1 bg-navyDeep p-1 rounded-xl border border-navyBorder text-xs font-bold">
+                            <button type="button" class="mkt-cat-btn px-3 py-1 rounded-lg bg-gold text-navyDeep" data-cat="ALL">All</button>
+                            <button type="button" class="mkt-cat-btn px-3 py-1 rounded-lg text-slate-400 hover:text-white" data-cat="CRYPTO">Crypto</button>
+                            <button type="button" class="mkt-cat-btn px-3 py-1 rounded-lg text-slate-400 hover:text-white" data-cat="FOREX">Forex & Gold</button>
+                        </div>
+                        <input type="text" id="market-search" placeholder="Search BTC, ETH, SOL, LINK..." class="bg-navyDeep border border-navyBorder rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-gold w-48">
+                    </div>
+                </div>
+                <div class="overflow-x-auto mt-3">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-navyBorder text-[11px] uppercase text-slate-400">
+                                <th class="py-2.5 px-3">Coin / Pair</th>
+                                <th class="py-2.5 px-3 text-right">Live Price</th>
+                                <th class="py-2.5 px-3 text-right">24h Change</th>
+                                <th class="py-2.5 px-3 text-right hidden md:table-cell">24h High</th>
+                                <th class="py-2.5 px-3 text-right hidden md:table-cell">24h Low</th>
+                                <th class="py-2.5 px-3 text-right hidden sm:table-cell">24h Volume</th>
+                                <th class="py-2.5 px-3 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="full-market-tbody" class="divide-y divide-navyBorder/50 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: TRADE TAB -->
+        <section id="view-trade" class="hidden space-y-4">
+            <div class="glass-card rounded-2xl p-2.5 overflow-x-auto">
+                <div id="trade-coin-pills" class="flex items-center gap-2 min-w-max"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="glass-card rounded-2xl p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-navyBorder">
+                            <div class="flex items-center gap-3">
+                                <select id="trade-pair-select" class="bg-navyDeep border border-navyBorder rounded-xl px-3 py-2 text-sm font-extrabold text-white focus:outline-none focus:border-gold cursor-pointer"></select>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span id="trade-live-price" class="text-lg sm:text-xl font-mono font-extrabold text-emeraldBull">$41,850.00</span>
+                                        <span id="trade-pair-chg" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-emeraldBull/15 text-emeraldBull">+2.64%</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-[10px] font-mono text-slate-400">
+                                        <span>24h H: <strong id="trade-24h-h" class="text-slate-200">--</strong></span>
+                                        <span>24h L: <strong id="trade-24h-l" class="text-slate-200">--</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-1 bg-navyDeep p-1 rounded-xl border border-navyBorder">
+                                <button type="button" class="tf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-gold text-navyDeep" data-tf="1m">1m</button>
+                                <button type="button" class="tf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white" data-tf="5m">5m</button>
+                                <button type="button" class="tf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white" data-tf="15m">15m</button>
+                                <button type="button" class="tf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white" data-tf="1H">1H</button>
+                                <button type="button" class="tf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white" data-tf="1D">1D</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-400 py-1.5">
+                            <span>O: <strong id="candle-o" class="text-slate-200">--</strong></span>
+                            <span>H: <strong id="candle-h" class="text-emeraldBull">--</strong></span>
+                            <span>L: <strong id="candle-l" class="text-crimsonBear">--</strong></span>
+                            <span>C: <strong id="candle-c" class="text-white">--</strong></span>
+                            <span class="ml-auto text-cyanPulse text-[10px] font-bold">Synchronized Real-Time Feed</span>
+                        </div>
+
+                        <div id="trade-chart-wrapper" class="w-full h-64 sm:h-72 rounded-xl bg-[#050811] border border-navyBorder relative overflow-hidden">
+                            <canvas id="liveCandleCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                                <i class="fa-solid fa-stopwatch text-gold"></i>
+                                Fixed-Time Trade Tiers & Potential Profit Schedule
+                            </h3>
+                            <span class="text-[10px] text-cyanPulse font-bold">Tap row to select</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-navyBorder text-[10px] uppercase tracking-wider text-slate-400">
+                                        <th class="py-2.5 px-3">DURATION</th>
+                                        <th class="py-2.5 px-3">MINIMUM AMOUNT</th>
+                                        <th class="py-2.5 px-3 text-right">POTENTIAL PROFIT</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="duration-schedule-tbody" class="divide-y divide-navyBorder/60 font-mono"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4 border border-gold/25">
+                        <div class="flex items-center justify-between pb-2.5 border-b border-navyBorder">
+                            <h3 class="text-sm font-extrabold text-white">Fixed-Time Contract Order</h3>
+                            <span class="text-xs text-slate-400">Avail: <strong id="trade-avail-usdt" class="text-emeraldBull font-mono">$0.00</strong></span>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label class="text-[11px] font-bold text-slate-300">Select Trade Duration</label>
+                                <span id="trade-tier-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded bg-gold/15 text-gold">60s • Win +40%</span>
+                            </div>
+                            <div id="duration-selector-grid" class="grid grid-cols-2 gap-2"></div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-[11px] font-bold text-slate-300">Investment Amount (USDT)</label>
+                                <span class="text-[11px] font-mono text-cyanPulse">Min: <strong id="trade-min-amt-lbl">$100.00</strong></span>
+                            </div>
+                            <div class="relative">
+                                <input type="number" id="trade-amount-input" value="100" min="100" step="any" class="w-full bg-navyDeep border border-navyBorder rounded-xl px-3.5 py-2.5 text-sm font-mono font-extrabold text-white focus:outline-none focus:border-gold">
+                                <span class="absolute right-3 top-3 text-[11px] font-bold text-slate-400">USDT</span>
+                            </div>
+                            <div class="grid grid-cols-4 gap-1.5 mt-2">
+                                <button type="button" id="btn-set-min-amt" class="py-1.5 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/40 text-[11px] font-extrabold text-gold">Min</button>
+                                <button type="button" data-mult="2" class="trade-mult-btn py-1.5 rounded-lg bg-navySub hover:bg-navyBorder text-[11px] font-bold text-slate-200">2x Min</button>
+                                <button type="button" data-mult="5" class="trade-mult-btn py-1.5 rounded-lg bg-navySub hover:bg-navyBorder text-[11px] font-bold text-slate-200">5x Min</button>
+                                <button type="button" id="btn-set-max-amt" class="py-1.5 rounded-lg bg-navySub hover:bg-navyBorder text-[11px] font-bold text-emeraldBull">Max</button>
+                            </div>
+                        </div>
+
+                        <div class="sub-surface rounded-xl p-3 flex items-center justify-between text-xs">
+                            <div>
+                                <p class="text-[10px] text-slate-400">Profit Rate (<span id="trade-est-dur-lbl">60s</span>)</p>
+                                <p id="trade-est-pct-lbl" class="font-mono font-extrabold text-gold text-sm">+40%</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[10px] text-slate-400">Est. Win Profit / Total Return</p>
+                                <p class="font-mono font-extrabold text-emeraldBull text-sm">
+                                    +<span id="trade-est-profit-usd">$40.00</span>
+                                    <span class="text-[11px] text-slate-300">($<span id="trade-est-total-usd">140.00</span>)</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <button type="button" id="btn-trade-buy" class="py-3.5 rounded-xl bg-emeraldBull hover:brightness-110 text-navyDeep font-extrabold text-xs flex flex-col items-center transition active:scale-95 shadow-lg shadow-emeraldBull/20">
+                                <span>BUY / LONG</span>
+                                <span class="text-[9px] font-bold opacity-85">Predict Price Up</span>
+                            </button>
+                            <button type="button" id="btn-trade-sell" class="py-3.5 rounded-xl bg-crimsonBear hover:brightness-110 text-white font-extrabold text-xs flex flex-col items-center transition active:scale-95 shadow-lg shadow-crimsonBear/20">
+                                <span>SELL / SHORT</span>
+                                <span class="text-[9px] font-semibold opacity-90">Predict Price Down</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Live Order Book</h3>
+                            <span class="text-[11px] font-mono text-emeraldBull">Spread: 0.01%</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs font-mono">
+                            <div id="trade-ob-bids" class="space-y-1"></div>
+                            <div id="trade-ob-asks" class="space-y-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+                        Active Timed Positions (<span id="active-pos-badge" class="text-gold">0</span>)
+                    </h3>
+                    <span class="text-[11px] text-cyanPulse font-semibold">Auto-settles into Balance at 0s</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-navyBorder text-[10px] uppercase text-slate-400">
+                                <th class="py-2 px-3">Pair / Direction</th>
+                                <th class="py-2 px-3">Amount / Tier</th>
+                                <th class="py-2 px-3">Entry Price</th>
+                                <th class="py-2 px-3">Current Price</th>
+                                <th class="py-2 px-3">Time Left</th>
+                                <th class="py-2 px-3 text-right">Est. Payout</th>
+                            </tr>
+                        </thead>
+                        <tbody id="active-pos-tbody" class="divide-y divide-navyBorder/50 text-xs">
+                            <tr><td colspan="6" class="py-4 text-center text-slate-500">No active timed trades. Select a duration and tap BUY / LONG or SELL / SHORT.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: HISTORY TAB -->
+        <section id="view-history" class="hidden space-y-4">
+            <div class="glass-card rounded-2xl p-4 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-navyBorder">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-gold"></i>
+                            <span data-i18n="history_title">Transaction & Trading History</span>
+                        </h2>
+                        <p class="text-xs text-slate-400">Complete audit log of deposits, withdrawals, conversions & fixed-time trades</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" class="hist-filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-gold text-navyDeep" data-filter="ALL">All</button>
+                        <button type="button" class="hist-filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-navyDeep text-slate-400 hover:text-white" data-filter="Deposit">Deposits</button>
+                        <button type="button" class="hist-filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-navyDeep text-slate-400 hover:text-white" data-filter="Withdraw">Withdrawals</button>
+                        <button type="button" class="hist-filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-navyDeep text-slate-400 hover:text-white" data-filter="Convert">Conversions</button>
+                        <button type="button" class="hist-filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-navyDeep text-slate-400 hover:text-white" data-filter="Trade">Trades</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto mt-3">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-navyBorder text-[11px] uppercase text-slate-400">
+                                <th class="py-2.5 px-3">Category</th>
+                                <th class="py-2.5 px-3">Details</th>
+                                <th class="py-2.5 px-3">Amount</th>
+                                <th class="py-2.5 px-3">Reference ID</th>
+                                <th class="py-2.5 px-3 text-right">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body" class="divide-y divide-navyBorder/50 text-xs">
+                            <tr><td colspan="5" class="py-6 text-center text-slate-500">No transactions yet. Submit a deposit to begin.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 5: ACCOUNT TAB -->
+        <section id="view-account" class="hidden space-y-4">
+            <div class="glass-card rounded-2xl p-4 sm:p-5 border border-cyanPulse/25">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="relative group shrink-0">
+                            <input type="file" id="profile-avatar-input" accept="image/*" class="hidden">
+                            <button type="button" id="profile-avatar-btn" title="Upload or Take Profile Photo" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyanPulse via-violetGlow to-gold p-[2.5px] block overflow-hidden shadow-lg shadow-cyanPulse/20">
+                                <div class="w-full h-full bg-navyDeep rounded-[13.5px] flex items-center justify-center overflow-hidden relative">
+                                    <img id="profile-avatar-img" src="" alt="User Profile" class="hidden w-full h-full object-cover">
+                                    <i id="profile-avatar-icon" class="fa-solid fa-user-astronaut text-2xl text-gold"></i>
+                                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center transition">
+                                        <i class="fa-solid fa-camera text-white text-xs"></i>
+                                        <span class="text-[8px] font-bold text-white mt-0.5">Photo</span>
+                                    </div>
+                                </div>
+                            </button>
+                            <button type="button" id="profile-cam-badge" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-gold text-navyDeep flex items-center justify-center text-[10px] font-bold shadow border border-navyDeep">
+                                <i class="fa-solid fa-camera"></i>
+                            </button>
+                        </div>
+
+                        <div class="space-y-1">
+                            <div id="profile-name-view" class="flex items-center gap-2 flex-wrap">
+                                <h2 id="account-display-name" class="text-base sm:text-lg font-extrabold text-white">Bitrue Member</h2>
+                                <button type="button" id="btn-edit-name" class="px-2 py-0.5 rounded-lg bg-cyanPulse/15 hover:bg-cyanPulse/25 text-cyanPulse text-[10px] font-bold border border-cyanPulse/30 transition">
+                                    <i class="fa-solid fa-pen mr-1"></i> Edit Name
+                                </button>
+                                <span id="account-kyc-tag" class="text-[10px] font-bold px-2 py-0.5 rounded bg-gold/15 text-gold border border-gold/30">Tier 1 Verified</span>
+                            </div>
+
+                            <div id="profile-name-edit-box" class="hidden flex items-center gap-1.5">
+                                <input type="text" id="profile-name-input" maxlength="28" placeholder="Enter display name..." class="bg-navyDeep border border-gold rounded-xl px-2.5 py-1 text-xs font-bold text-white focus:outline-none w-44">
+                                <button type="button" id="btn-save-name" class="px-2.5 py-1 rounded-xl bg-emeraldBull text-navyDeep font-extrabold text-xs">Save</button>
+                                <button type="button" id="btn-cancel-name" class="px-2.5 py-1 rounded-xl bg-navySub text-slate-300 text-xs">Cancel</button>
+                            </div>
+
+                            <p id="account-user-identifier" class="text-xs text-slate-300">New User Account ($0.00 Initial Balance)</p>
+                            <p class="text-[11px] text-slate-400 font-mono">UID: <span id="account-uid-text" class="text-slate-200">88492014</span> • Tap avatar to upload photo</p>
+                        </div>
+                    </div>
+
+                    <div id="account-auth-controls" class="flex items-center gap-2">
+                        <button type="button" data-action="auth" class="px-4 py-2 rounded-xl bg-gold hover:brightness-110 text-navyDeep font-extrabold text-xs transition">
+                            Log In / Register
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 sm:p-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Portfolio Valuation</span>
+                            <span class="px-2 py-0.5 rounded bg-emeraldBull/15 text-emeraldBull text-[10px] font-bold flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emeraldBull animate-ping"></span> Live Market Sync
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-3">
+                            <h3 id="account-total-usd" class="text-3xl sm:text-4xl font-mono font-extrabold text-white">$0.00</h3>
+                            <span id="account-total-btc" class="text-xs font-mono text-slate-400">≈ 0.000000 BTC</span>
+                            <span id="account-total-pnl" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-slate-800 text-slate-400">$0.00 (0.00%)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" data-action="deposit" class="px-4 py-2.5 rounded-xl bg-emeraldBull hover:brightness-110 text-navyDeep font-extrabold text-xs flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-qrcode"></i> Deposit</button>
+                        <button type="button" data-action="withdraw" class="px-4 py-2.5 rounded-xl bg-navySub hover:bg-navyBorder text-white font-bold text-xs border border-navyBorder flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-arrow-up-right-from-square text-cyanPulse"></i> Withdraw</button>
+                        <button type="button" data-action="convert" class="px-4 py-2.5 rounded-xl bg-navySub hover:bg-navyBorder text-white font-bold text-xs border border-navyBorder flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-repeat text-gold"></i> Convert</button>
+                        <button type="button" data-action="kyc" class="px-4 py-2.5 rounded-xl bg-cyanPulse/15 hover:bg-cyanPulse/25 text-cyanPulse font-bold text-xs border border-cyanPulse/30 flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-id-card"></i> KYC Verify</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                        <i class="fa-solid fa-coins text-gold"></i>
+                        <span data-i18n="my_assets">My Assets (Live Market Holdings)</span>
+                    </h3>
+                    <button type="button" data-action="deposit" class="text-[11px] font-bold text-emeraldBull hover:underline">+ Deposit Funds</button>
+                </div>
+                <div id="account-assets-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1">Platform Governance & Support</h3>
+
+                <button type="button" data-action="settings" class="w-full sub-surface rounded-xl p-3.5 flex items-center justify-between text-left group border-cyanPulse/35">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-cyanPulse/15 text-cyanPulse flex items-center justify-center text-base"><i class="fa-solid fa-gear"></i></div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h4 class="text-sm font-extrabold text-white group-hover:text-cyanPulse transition" data-i18n="menu_settings">Settings</h4>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyanPulse/15 text-cyanPulse font-bold">v3.23.4</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400">General, Appearance, Payment & Wallet, Address Book & System Preferences</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:text-cyanPulse transition"></i>
+                </button>
+
+                <button type="button" data-action="security" class="w-full sub-surface rounded-xl p-3.5 flex items-center justify-between text-left group border-gold/25">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center text-base"><i class="fa-solid fa-file-shield"></i></div>
+                        <div>
+                            <h4 class="text-sm font-extrabold text-white group-hover:text-gold transition" data-i18n="menu_security_terms">Security & Terms</h4>
+                            <p class="text-[11px] text-slate-400">Complete Bitrue history, reserves, security architecture & legal terms</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:text-gold transition"></i>
+                </button>
+
+                <a href="https://t.me/Bitrueofficial01" target="_blank" rel="noopener noreferrer" class="w-full sub-surface rounded-xl p-3.5 flex items-center justify-between text-left group border-[#229ED9]/30">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#229ED9]/20 text-[#38BDF8] flex items-center justify-center text-lg"><i class="fa-brands fa-telegram"></i></div>
+                        <div>
+                            <h4 class="text-sm font-extrabold text-white group-hover:text-[#38BDF8] transition" data-i18n="menu_customer_service">Customer Service</h4>
+                            <p class="text-[11px] text-slate-400">Official Telegram Support: <span class="font-mono text-[#38BDF8]">@Bitrueofficial01</span></p>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#229ED9]/20 text-[#38BDF8] text-[11px] font-bold">
+                        Open Telegram <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                    </span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- BOTTOM 5-TAB NAVIGATION BAR -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bottom-nav-bar">
+        <div class="max-w-3xl mx-auto px-2 py-2 grid grid-cols-5">
+            <button type="button" data-tab="home" id="bnav-home" class="bottom-tab-item active flex flex-col items-center justify-center gap-1 py-1">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+                <span class="text-[11px] font-semibold tracking-tight" data-i18n="nav_home">Home</span>
+            </button>
+            <button type="button" data-tab="market" id="bnav-market" class="bottom-tab-item flex flex-col items-center justify-center gap-1 py-1">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+                <span class="text-[11px] font-semibold tracking-tight" data-i18n="nav_market">Market</span>
+            </button>
+            <button type="button" data-tab="trade" id="bnav-trade" class="bottom-tab-item flex flex-col items-center justify-center gap-1 py-1">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><rect x="8" y="8" width="3" height="6" rx="0.5"/><path d="M9.5 6v2M9.5 14v2"/><rect x="14" y="6" width="3" height="7" rx="0.5"/><path d="M15.5 4v2M15.5 13v3"/></svg>
+                <span class="text-[11px] font-semibold tracking-tight" data-i18n="nav_trade">Trade</span>
+            </button>
+            <button type="button" data-tab="history" id="bnav-history" class="bottom-tab-item flex flex-col items-center justify-center gap-1 py-1">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+                <span class="text-[11px] font-semibold tracking-tight" data-i18n="nav_history">History</span>
+            </button>
+            <button type="button" data-tab="account" id="bnav-account" class="bottom-tab-item flex flex-col items-center justify-center gap-1 py-1">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                <span class="text-[11px] font-semibold tracking-tight" data-i18n="nav_account">Account</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- TRADE CONFIRMATION MODAL -->
+    <div id="trade-confirm-modal" class="fixed inset-0 z-[65] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-5 sm:p-6 border border-gold/40 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-navyBorder pb-3">
+                <div class="flex items-center gap-2">
+                    <span id="tc-direction-badge" class="px-2.5 py-1 rounded-lg bg-emeraldBull/20 text-emeraldBull font-extrabold text-xs">BUY / LONG</span>
+                    <h3 id="tc-pair-title" class="text-base font-extrabold text-white">BTC/USDT</h3>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400">Order Verification</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">Please verify your fixed-time contract parameters before executing:</p>
+            <div class="sub-surface rounded-2xl p-4 space-y-2.5 text-xs">
+                <div class="flex justify-between"><span class="text-slate-400">Starting Market Price</span><span id="tc-entry-price" class="font-mono font-extrabold text-white">$41,850.00</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Selected Duration</span><span id="tc-duration-val" class="font-mono font-extrabold text-cyanPulse">60 seconds</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Trade Investment Amount</span><span id="tc-amount-val" class="font-mono font-extrabold text-white">$100.00 USDT</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Win Profit Percentage</span><span id="tc-profit-pct" class="font-mono font-extrabold text-gold">+40%</span></div>
+                <div class="flex justify-between border-t border-navyBorder pt-2.5"><span class="font-bold text-slate-200">Potential Win Profit</span><span id="tc-potential-profit" class="font-mono font-extrabold text-emeraldBull">+$40.00 USDT</span></div>
+                <div class="flex justify-between"><span class="font-bold text-slate-200">Total Payout if Win</span><span id="tc-total-payout" class="font-mono font-extrabold text-emeraldBull text-sm">$140.00 USDT</span></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button type="button" data-close="trade-confirm-modal" class="py-3 rounded-xl bg-navySub hover:bg-navyBorder text-slate-200 font-extrabold text-xs border border-navyBorder transition">Cancel</button>
+                <button type="button" id="btn-tc-confirm" class="py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 hover:brightness-110 text-navyDeep font-extrabold text-xs transition shadow-lg shadow-gold/25">Confirm & Start Trade</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECURITY & TERMS SUB-PAGE -->
+    <div id="security-terms-subpage" class="fixed inset-0 z-50 hidden bg-navyDeep overflow-y-auto">
+        <div class="sticky top-0 z-10 glass-card border-b border-navyBorder px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button type="button" data-close="security-terms-subpage" class="w-9 h-9 rounded-xl bg-navySub hover:bg-navyBorder text-white flex items-center justify-center transition"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+                <div><h2 class="text-sm sm:text-base font-extrabold text-white">Bitrue Security & Terms of Service</h2><p class="text-[10px] text-slate-400">Institutional Transparency, Reserves & Legal Framework</p></div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emeraldBull/15 text-emeraldBull text-[10px] font-bold border border-emeraldBull/30">104.8% RESERVES VERIFIED</span>
+        </div>
+        <div class="max-w-4xl mx-auto p-4 sm:p-6 space-y-5 pb-16">
+            <div class="glass-card rounded-2xl p-5 border border-gold/25 space-y-3">
+                <div class="flex items-center gap-2 text-gold text-xs font-extrabold uppercase tracking-wider"><i class="fa-solid fa-landmark"></i><span>1. About Bitrue — Corporate History & Global Infrastructure</span></div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Founded in <strong class="text-white">July 2018</strong>, <strong class="text-white">Bitrue</strong> serves over <strong class="text-gold">10 million registered users</strong> across more than 90 jurisdictions.</p>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Processes <strong class="text-white">100,000+ orders per second</strong> across Spot, Fixed-Time Contracts, Cloud Mining, and Collateralized Crypto Loans.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="glass-card rounded-2xl p-5 space-y-2.5"><h3 class="text-sm font-extrabold text-white">2. Multi-Sig Cold Storage & MPC</h3><p class="text-xs text-slate-300 leading-relaxed"><strong class="text-emeraldBull">95% of digital assets</strong> are held in Multi-Signature cold vaults secured by HSM and MPC.</p></div>
+                <div class="glass-card rounded-2xl p-5 space-y-2.5"><h3 class="text-sm font-extrabold text-white">3. 1:1 Merkle Proof of Reserves</h3><p class="text-xs text-slate-300 leading-relaxed">Reserves: <strong class="text-white">BTC 104.8%</strong>, <strong class="text-white">ETH 103.9%</strong>, <strong class="text-white">SOL 105.4%</strong>, <strong class="text-white">USDT 106.2%</strong>.</p></div>
+                <div class="glass-card rounded-2xl p-5 space-y-2.5"><h3 class="text-sm font-extrabold text-white">4. $50M SAFU Insurance Fund</h3><p class="text-xs text-slate-300 leading-relaxed"><strong class="text-gold">$50,000,000 SAFU Protection Reserve</strong> for emergency user protection.</p></div>
+                <div class="glass-card rounded-2xl p-5 space-y-2.5"><h3 class="text-sm font-extrabold text-white">5. ISO/IEC 27001 & AML Compliance</h3><p class="text-xs text-slate-300 leading-relaxed">Certified under <strong class="text-white">ISO/IEC 27001</strong> and <strong class="text-white">SOC 2 Type II</strong>.</p></div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 space-y-3 text-xs text-slate-300 leading-relaxed">
+                <h3 class="text-sm font-extrabold text-white border-b border-navyBorder pb-2.5">6. User Agreement & Terms of Service</h3>
+                <p>New accounts start with $0.00 balance. Incoming deposits require blockchain verification prior to crediting.</p>
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-navyBorder">
+                    <span class="text-[11px] text-slate-400">Official Customer Service Telegram: <strong class="text-[#38BDF8]">@Bitrueofficial01</strong></span>
+                    <button type="button" data-close="security-terms-subpage" class="px-4 py-2 rounded-xl bg-gold text-navyDeep font-extrabold text-xs">Acknowledge & Return</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLOUD MINING SUB-PAGE -->
+    <div id="mining-subpage" class="fixed inset-0 z-50 hidden bg-navyDeep overflow-y-auto">
+        <div class="sticky top-0 z-10 glass-card border-b border-navyBorder px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button type="button" data-close="mining-subpage" class="w-9 h-9 rounded-xl bg-navySub hover:bg-navyBorder text-white flex items-center justify-center transition"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+                <div><h2 class="text-sm sm:text-base font-extrabold text-white">Bitrue Cloud Mining Center</h2><p class="text-[10px] text-slate-400">Institutional SHA-256 & Hydro-Cooled ASIC Hashpower</p></div>
+            </div>
+            <span id="mining-hash-badge" class="px-2.5 py-1 rounded-lg bg-cyanPulse/15 text-cyanPulse font-mono text-xs font-bold border border-cyanPulse/30">0 TH/s</span>
+        </div>
+        <div class="max-w-5xl mx-auto p-4 sm:p-6 space-y-5 pb-16">
+            <div class="glass-card rounded-2xl p-5 border border-cyanPulse/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-cyanPulse">Live Mining Farm Telemetry</span>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-white">Unclaimed Mining Yield: <span id="mining-yield-display" class="font-mono text-emeraldBull">$0.0000</span></h3>
+                    <p class="text-xs text-slate-400">Rent an ASIC rig below to start generating daily yield</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right"><p class="text-[10px] text-slate-400">Daily Output Rate</p><p id="mining-daily-rate-display" class="text-sm font-mono font-extrabold text-gold">$0.00/day</p></div>
+                    <button type="button" id="btn-claim-mining" class="px-4 py-3 rounded-xl bg-emeraldBull hover:brightness-110 text-navyDeep font-extrabold text-xs transition shadow-lg shadow-emeraldBull/20"><i class="fa-solid fa-coins mr-1"></i> Claim to Wallet</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-cyanPulse/15 text-cyanPulse text-[10px] font-bold">STARTER RIG</span><span class="text-xs font-mono text-emeraldBull font-bold">~1.4% / Day</span></div>
+                        <h4 class="text-base font-extrabold text-white">Antminer S19 XP</h4>
+                        <div class="sub-surface rounded-xl p-3 space-y-1.5 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-400">Hashrate</span><span class="font-mono font-bold text-white">140 TH/s</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Daily Payout</span><span class="font-mono font-bold text-emeraldBull">$7.20 USDT</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Contract Term</span><span class="font-mono text-slate-200">30 Days</span></div>
+                        </div>
+                    </div>
+                    <button type="button" class="buy-miner-btn w-full py-2.5 rounded-xl bg-cyanPulse hover:brightness-110 text-navyDeep font-extrabold text-xs transition" data-name="Antminer S19 XP" data-cost="500" data-hash="140" data-daily="7.20">Rent Rig — $500 USDT</button>
+                </div>
+                <div class="glass-card rounded-2xl p-5 border border-gold/40 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-gold/20 text-gold text-[10px] font-bold">MOST POPULAR</span><span class="text-xs font-mono text-emeraldBull font-bold">~1.6% / Day</span></div>
+                        <h4 class="text-base font-extrabold text-white">Antminer S21 Hyd</h4>
+                        <div class="sub-surface rounded-xl p-3 space-y-1.5 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-400">Hashrate</span><span class="font-mono font-bold text-white">335 TH/s</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Daily Payout</span><span class="font-mono font-bold text-emeraldBull">$24.50 USDT</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Contract Term</span><span class="font-mono text-slate-200">60 Days</span></div>
+                        </div>
+                    </div>
+                    <button type="button" class="buy-miner-btn w-full py-2.5 rounded-xl bg-gold hover:brightness-110 text-navyDeep font-extrabold text-xs transition" data-name="Antminer S21 Hyd" data-cost="1500" data-hash="335" data-daily="24.50">Rent Rig — $1,500 USDT</button>
+                </div>
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">INSTITUTIONAL</span><span class="text-xs font-mono text-emeraldBull font-bold">~1.8% / Day</span></div>
+                        <h4 class="text-base font-extrabold text-white">WhatsMiner M63S</h4>
+                        <div class="sub-surface rounded-xl p-3 space-y-1.5 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-400">Hashrate</span><span class="font-mono font-bold text-white">420 TH/s</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Daily Payout</span><span class="font-mono font-bold text-emeraldBull">$64.00 USDT</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Contract Term</span><span class="font-mono text-slate-200">90 Days</span></div>
+                        </div>
+                    </div>
+                    <button type="button" class="buy-miner-btn w-full py-2.5 rounded-xl bg-purple-500 hover:brightness-110 text-white font-extrabold text-xs transition" data-name="WhatsMiner M63S" data-cost="3500" data-hash="420" data-daily="64.00">Rent Rig — $3,500 USDT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INSTANT LOAN SUB-PAGE -->
+    <div id="loan-subpage" class="fixed inset-0 z-50 hidden bg-navyDeep overflow-y-auto">
+        <div class="sticky top-0 z-10 glass-card border-b border-navyBorder px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button type="button" data-close="loan-subpage" class="w-9 h-9 rounded-xl bg-navySub hover:bg-navyBorder text-white flex items-center justify-center transition"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+                <div><h2 class="text-sm sm:text-base font-extrabold text-white">Bitrue Instant Crypto Loan</h2><p class="text-[10px] text-slate-400">Unlock Immediate USDT Liquidity Against Verified Collateral</p></div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-gold/15 text-gold text-[10px] font-bold border border-gold/30">COLLATERALIZED</span>
+        </div>
+        <div class="max-w-3xl mx-auto p-4 sm:p-6 space-y-5 pb-16">
+            <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5 border border-gold/25">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-2">1. Select Collateral Asset</label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" class="loan-col-btn py-2.5 rounded-xl bg-gold/15 border border-gold text-gold font-extrabold text-xs transition" data-col="BTC"><i class="fa-brands fa-bitcoin mr-1"></i> BTC Collateral</button>
+                        <button type="button" class="loan-col-btn py-2.5 rounded-xl bg-navyDeep border border-navyBorder text-slate-400 hover:text-white font-extrabold text-xs transition" data-col="ETH"><i class="fa-brands fa-ethereum mr-1"></i> ETH Collateral</button>
+                        <button type="button" class="loan-col-btn py-2.5 rounded-xl bg-navyDeep border border-navyBorder text-slate-400 hover:text-white font-extrabold text-xs transition" data-col="SOL"><i class="fa-solid fa-sun mr-1"></i> SOL Collateral</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs mb-1.5"><span class="font-bold text-slate-300">2. Borrow Amount (USDT)</span><span id="loan-val-text" class="font-mono text-base font-extrabold text-gold">$2,500</span></div>
+                    <input type="range" id="loan-range" min="500" max="25000" step="500" value="2500" class="w-full">
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs mb-1.5"><span class="font-bold text-slate-300">3. Initial LTV Ratio</span><span id="loan-ltv-text" class="font-mono text-xs font-extrabold text-cyanPulse">50% LTV</span></div>
+                    <input type="range" id="loan-ltv-range" min="25" max="75" step="5" value="50" class="w-full">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-2">4. Repayment Duration</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" class="loan-term-pill py-2 rounded-xl bg-gold/15 border border-gold/50 text-gold text-xs font-bold" data-days="7" data-apr="0.8">7 Days (0.8%)</button>
+                        <button type="button" class="loan-term-pill py-2 rounded-xl bg-navyDeep border border-navyBorder text-slate-400 text-xs font-bold" data-days="14" data-apr="1.5">14 Days (1.5%)</button>
+                        <button type="button" class="loan-term-pill py-2 rounded-xl bg-navyDeep border border-navyBorder text-slate-400 text-xs font-bold" data-days="30" data-apr="2.9">30 Days (2.9%)</button>
+                    </div>
+                </div>
+                <div class="sub-surface rounded-2xl p-4 space-y-2.5 text-xs">
+                    <div class="flex justify-between"><span class="text-slate-400">Required Collateral</span><span id="loan-req-col" class="font-mono font-bold text-white">0.1195 BTC</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Your Available Collateral</span><span id="loan-avail-col" class="font-mono font-bold text-cyanPulse">0.0000 BTC</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Instant Wallet Disbursement</span><span id="loan-credit-out" class="font-mono font-extrabold text-emeraldBull">$2,500.00 USDT</span></div>
+                    <div class="flex justify-between border-t border-navyBorder pt-2"><span class="font-bold text-slate-200">Total Repayment at Maturity</span><span id="loan-total-out" class="font-mono font-extrabold text-gold">$2,520.00 USDT</span></div>
+                </div>
+                <button type="button" id="btn-apply-loan" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold to-amber-500 hover:brightness-110 text-navyDeep font-extrabold text-xs sm:text-sm transition shadow-lg shadow-gold/20">Confirm & Disburse Instant USDT Loan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- KYC SUB-PAGE -->
+    <div id="kyc-subpage" class="fixed inset-0 z-50 hidden bg-navyDeep overflow-y-auto">
+        <div class="sticky top-0 z-10 glass-card border-b border-navyBorder px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button type="button" data-close="kyc-subpage" class="w-9 h-9 rounded-xl bg-navySub hover:bg-navyBorder text-white flex items-center justify-center transition"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+                <div><h2 class="text-sm sm:text-base font-extrabold text-white">Tier-2 KYC Identity Verification</h2><p class="text-[10px] text-slate-400">Upload Government ID Photos & Selfie</p></div>
+            </div>
+            <span id="kyc-page-status-badge" class="px-2.5 py-1 rounded-lg bg-gold/15 text-gold text-[10px] font-bold border border-gold/30">TIER 1 ACTIVE</span>
+        </div>
+        <form id="kyc-verify-form" class="max-w-3xl mx-auto p-4 sm:p-6 space-y-5 pb-16">
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <h3 class="text-sm font-extrabold text-white border-b border-navyBorder pb-2.5">1. Personal & Document Details</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="block text-[11px] font-bold text-slate-400 mb-1">Full Legal Name</label><input type="text" id="kyc-full-name" required placeholder="As shown on your ID" class="w-full bg-navyDeep border border-navyBorder rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold"></div>
+                    <div><label class="block text-[11px] font-bold text-slate-400 mb-1">Document Type</label><select id="kyc-doc-type" class="w-full bg-navyDeep border border-navyBorder rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold"><option value="Passport">International Passport</option><option value="National ID Card">National ID Card</option><option value="Driver License">Driver's License</option></select></div>
+                    <div class="sm:col-span-2"><label class="block text-[11px] font-bold text-slate-400 mb-1">Document Number</label><input type="text" id="kyc-doc-num" required placeholder="Enter Passport or ID number" class="w-full bg-navyDeep border border-navyBorder rounded-xl px-3 py-2.5 text-xs font-mono text-white focus:outline-none focus:border-gold"></div>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-navyBorder pb-2.5"><h3 class="text-sm font-extrabold text-white">2. Upload Required Identity Photos</h3><span class="text-[10px] text-slate-400">JPG, PNG or WEBP</span></div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="sub-surface rounded-2xl p-3.5 flex flex-col justify-between space-y-2.5">
+                        <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-white">Front of ID</span><button type="button" id="kyc-clear-front" data-slot="front" class="kyc-clear-btn hidden text-[10px] text-crimsonBear hover:underline font-bold">Remove</button></div>
+                        <label for="kyc-file-front" class="cursor-pointer block relative rounded-xl border-2 border-dashed border-navyBorder hover:border-gold bg-navyDeep/80 h-36 overflow-hidden flex flex-col items-center justify-center text-center p-2 transition">
+                            <div id="kyc-placeholder-front" class="space-y-1.5"><i class="fa-solid fa-id-card text-2xl text-cyanPulse"></i><p class="text-[11px] font-bold text-slate-200">Tap to Upload Front</p></div>
+                            <img id="kyc-preview-front" src="" alt="Front ID Preview" class="hidden w-full h-full object-cover rounded-lg">
+                        </label>
+                        <input type="file" id="kyc-file-front" data-slot="front" accept="image/*" class="kyc-file-input hidden">
+                        <p id="kyc-meta-front" class="text-[10px] text-slate-400 truncate">No file selected</p>
+                    </div>
+                    <div class="sub-surface rounded-2xl p-3.5 flex flex-col justify-between space-y-2.5">
+                        <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-white">Back of ID</span><button type="button" id="kyc-clear-back" data-slot="back" class="kyc-clear-btn hidden text-[10px] text-crimsonBear hover:underline font-bold">Remove</button></div>
+                        <label for="kyc-file-back" class="cursor-pointer block relative rounded-xl border-2 border-dashed border-navyBorder hover:border-gold bg-navyDeep/80 h-36 overflow-hidden flex flex-col items-center justify-center text-center p-2 transition">
+                            <div id="kyc-placeholder-back" class="space-y-1.5"><i class="fa-regular fa-address-card text-2xl text-gold"></i><p class="text-[11px] font-bold text-slate-200">Tap to Upload Back</p></div>
+                            <img id="kyc-preview-back" src="" alt="Back ID Preview" class="hidden w-full h-full object-cover rounded-lg">
+                        </label>
+                        <input type="file" id="kyc-file-back" data-slot="back" accept="image/*" class="kyc-file-input hidden">
+                        <p id="kyc-meta-back" class="text-[10px] text-slate-400 truncate">No file selected</p>
+                    </div>
+                    <div class="sub-surface rounded-2xl p-3.5 flex flex-col justify-between space-y-2.5">
+                        <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-white">Selfie with ID</span><button type="button" id="kyc-clear-selfie" data-slot="selfie" class="kyc-clear-btn hidden text-[10px] text-crimsonBear hover:underline font-bold">Remove</button></div>
+                        <label for="kyc-file-selfie" class="cursor-pointer block relative rounded-xl border-2 border-dashed border-navyBorder hover:border-gold bg-navyDeep/80 h-36 overflow-hidden flex flex-col items-center justify-center text-center p-2 transition">
+                            <div id="kyc-placeholder-selfie" class="space-y-1.5"><i class="fa-solid fa-camera text-2xl text-emeraldBull"></i><p class="text-[11px] font-bold text-slate-200">Tap to Upload Selfie</p></div>
+                            <img id="kyc-preview-selfie" src="" alt="Selfie Preview" class="hidden w-full h-full object-cover rounded-lg">
+                        </label>
+                        <input type="file" id="kyc-file-selfie" data-slot="selfie" accept="image/*" class="kyc-file-input hidden">
+                        <p id="kyc-meta-selfie" class="text-[10px] text-slate-400 truncate">No file selected</p>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyanPulse to-emeraldBull hover:brightness-110 text-navyDeep font-extrabold text-xs sm:text-sm transition shadow-lg shadow-cyanPulse/20">Submit KYC Documents & Photos for Verification</button>
+        </form>
+    </div>
+
+    <!-- SETTINGS SUB-PAGE -->
+    <div id="settings-subpage" class="fixed inset-0 z-50 hidden bg-navyDeep overflow-y-auto">
+        <div class="sticky top-0 z-20 glass-card border-b border-navyBorder px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button type="button" id="settings-back-btn" class="w-9 h-9 rounded-xl bg-navySub hover:bg-navyBorder text-white flex items-center justify-center transition"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+                <div><h2 id="settings-header-title" class="text-lg font-extrabold text-white tracking-tight">Settings</h2><p id="settings-header-sub" class="text-[10px] text-slate-400 hidden">Configure platform preferences</p></div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-cyanPulse/15 text-cyanPulse font-mono text-[10px] font-bold border border-cyanPulse/30">BITRUE CORE</span>
+        </div>
+        <div id="settings-root-view" class="max-w-3xl mx-auto p-4 sm:p-6 space-y-5 pb-20">
+            <div class="glass-card rounded-2xl overflow-hidden border border-navyBorder/80">
+                <div class="px-4 py-2.5 bg-navySub/60 border-b border-navyBorder/70"><span class="text-xs font-extrabold text-slate-400 tracking-wide">General</span></div>
+                <div class="divide-y divide-navyBorder/50">
+                    <button type="button" data-setting="notifications" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Notification Preference</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-notif" class="text-xs font-medium text-emeraldBull">All Active</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="currency" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Currency</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-currency" class="text-xs font-mono font-bold text-slate-300">USD</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="language" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Language</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-language" class="text-xs font-medium text-slate-300">English</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="ai" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><div class="flex items-center gap-2"><span class="text-sm font-semibold text-white">Bitrue AI Preference</span><span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-violetGlow/20 text-violet-300 border border-violetGlow/30">COPILOT</span></div><div class="flex items-center gap-2 text-slate-400"><span id="set-val-ai" class="text-xs font-medium text-slate-300">Balanced</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="customTab" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Custom Tab</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-customTab" class="text-xs font-medium text-slate-300">6 Shortcuts</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="homepage" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Homepage Display</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-homepage" class="text-xs font-medium text-slate-300">Pro Vivid</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl overflow-hidden border border-navyBorder/80">
+                <div class="px-4 py-2.5 bg-navySub/60 border-b border-navyBorder/70"><span class="text-xs font-extrabold text-slate-400 tracking-wide">Appearance</span></div>
+                <div class="divide-y divide-navyBorder/50">
+                    <button type="button" data-setting="theme" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Mode & Theme</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-theme" class="text-xs font-medium text-slate-300">Dark Vivid Classic</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="colorPref" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Color Preference</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-colorIcon" class="inline-flex items-center font-bold text-xs"><i class="fa-solid fa-arrow-up text-emeraldBull"></i><i class="fa-solid fa-arrow-down text-crimsonBear"></i></span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="timezone" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Change(%) & Chart Timezone</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-timezone" class="text-xs font-medium text-slate-300">Last 24 hours</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl overflow-hidden border border-navyBorder/80">
+                <div class="px-4 py-2.5 bg-navySub/60 border-b border-navyBorder/70"><span class="text-xs font-extrabold text-slate-400 tracking-wide">Payment and Wallet</span></div>
+                <div class="divide-y divide-navyBorder/50">
+                    <button type="button" data-setting="paymentCurrency" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Payment Currency</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-payCurrency" class="text-xs font-mono font-bold text-slate-300">USD</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="p2p" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">P2P Settings</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-p2p" class="text-xs font-medium text-slate-300">15m Timer</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="pay" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Pay Settings</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-pay" class="text-xs font-medium text-slate-300">$10,000 Limit</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="addressBook" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Withdrawal Address</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-addrCount" class="text-xs font-medium text-slate-300">3 Whitelisted</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="feeDiscount" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Using BTR</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-btrDiscount" class="text-xs font-bold text-gold">20% Off Active</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl overflow-hidden border border-navyBorder/80">
+                <div class="px-4 py-2.5 bg-navySub/60 border-b border-navyBorder/70"><span class="text-xs font-extrabold text-slate-400 tracking-wide">Others</span></div>
+                <div class="divide-y divide-navyBorder/50">
+                    <button type="button" data-setting="tools" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Tools</span><div class="flex items-center gap-2 text-slate-400"><span class="text-xs font-medium text-slate-400">PnL & ROI Calc</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" id="btn-clear-cache" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Clear Cache</span><div class="flex items-center gap-2 text-slate-400"><span id="set-val-cache" class="text-xs font-mono font-bold text-slate-300">386.47 MB</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="helpSupport" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Help & Support</span><div class="flex items-center gap-2 text-slate-400"><span class="text-xs font-medium text-[#38BDF8]">24/7 Live</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="privacy" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">Privacy Center</span><div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" data-setting="aboutUs" class="setting-row-btn w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><span class="text-sm font-semibold text-white">About Us</span><div class="flex items-center gap-2 text-slate-400"><span class="text-xs font-medium text-slate-400">Est. 2018</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                    <button type="button" id="btn-check-updates" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-navySub/60 transition text-left"><div><p class="text-sm font-semibold text-white">Check for updates</p><p id="set-val-updateSub" class="text-[11px] text-slate-400 mt-0.5">3.23.4 — Your current version is up to date.</p></div><div class="flex items-center gap-2 text-slate-400"><span id="set-val-version" class="text-xs font-mono font-bold text-slate-300">3.23.4</span><i class="fa-solid fa-chevron-right text-xs"></i></div></button>
+                </div>
+            </div>
+        </div>
+        <div id="settings-detail-view" class="hidden max-w-3xl mx-auto p-4 sm:p-6 space-y-4 pb-20"></div>
+    </div>
+
+    <!-- MODAL 1: AUTH -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-5 sm:p-6 border border-gold/30 relative">
+            <div class="flex items-center justify-between mb-4">
+                <button type="button" data-close="auth-modal" class="w-8 h-8 rounded-xl bg-navySub text-slate-300 hover:text-white flex items-center justify-center"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+                <span class="text-xs font-bold text-gold">Bitrue Global Identity</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1 bg-navyDeep p-1 rounded-xl border border-navyBorder mb-4">
+                <button type="button" id="auth-tab-login" class="py-2 rounded-lg text-xs font-extrabold bg-gold text-navyDeep transition">Log In</button>
+                <button type="button" id="auth-tab-register" class="py-2 rounded-lg text-xs font-extrabold text-slate-400 hover:text-white transition">Register</button>
+            </div>
+            <div class="flex items-center gap-4 border-b border-navyBorder pb-2.5 mb-4 text-xs font-bold">
+                <button type="button" id="auth-method-email" class="text-gold border-b-2 border-gold pb-1"><i class="fa-solid fa-envelope mr-1"></i> Email Address</button>
+                <button type="button" id="auth-method-phone" class="text-slate-400 hover:text-white pb-1"><i class="fa-solid fa-mobile-screen mr-1"></i> Phone Number</button>
+            </div>
+            <form id="auth-submit-form" class="space-y-3.5">
+                <div id="auth-email-field">
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Email Address</label>
+                    <input type="email" id="auth-email-input" placeholder="trader@bitrue.com" class="w-full bg-navyDeep border border-navyBorder rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-gold">
+                </div>
+                <div id="auth-phone-field" class="hidden">
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Mobile Phone Number</label>
+                    <div class="flex gap-2">
+                        <select id="auth-country-code" class="bg-navyDeep border border-navyBorder rounded-xl px-2.5 py-2.5 text-xs font-mono text-white focus:outline-none focus:border-gold">
+                            <option value="+1">+1 (US)</option><option value="+44">+44 (UK)</option><option value="+65">+65 (SG)</option><option value="+66">+66 (TH)</option><option value="+81">+81 (JP)</option><option value="+82">+82 (KR)</option><option value="+971">+971 (UAE)</option>
+                        </select>
+                        <input type="tel" id="auth-phone-input" placeholder="555 019 2834" class="flex-1 bg-navyDeep border border-navyBorder rounded-xl px-3.5 py-2.5 text-xs font-mono text-white focus:outline-none focus:border-gold">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 mb-1">Password</label>
+                    <div class="relative">
+                        <input type="password" id="auth-password-input" required minlength="6" placeholder="Minimum 6 characters" class="w-full bg-navyDeep border border-navyBorder rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-gold pr-10">
+                        <button type="button" id="btn-toggle-auth-pass" class="absolute right-3 top-2.5 text-slate-400 hover:text-white"><i class="fa-regular fa-eye text-xs"></i></button>
+                    </div>
+                </div>
+                <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 hover:brightness-110 text-navyDeep font-extrabold text-xs transition shadow-lg shadow-gold/20">Log In to Bitrue</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: DEPOSIT -->
+    <div id="deposit-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-card rounded-2xl max-w-md w-full p-5 border border-cyanPulse/30 relative my-auto">
+            <div class="flex items-center justify-between mb-3">
+                <button type="button" data-close="deposit-modal" class="w-8 h-8 rounded-xl bg-navySub text-slate-300 hover:text-white flex items-center justify-center"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+                <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-cyanPulse/15 text-cyanPulse font-bold">BLOCKCHAIN VERIFICATION</span>
+            </div>
+            <h3 class="text-base font-extrabold text-white">Deposit Digital Assets</h3>
+            <p class="text-xs text-slate-400 mb-3">Send funds to the official address below, then submit your deposit reference</p>
+            <div class="mb-3">
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Step 1 — Select Coin</span>
+                <div class="grid grid-cols-4 gap-1.5">
+                    <button type="button" data-depcoin="ETH" class="dep-coin-btn py-2 px-1.5 rounded-xl text-xs font-extrabold bg-cyanPulse/20 text-cyanPulse border border-cyanPulse/50 flex flex-col items-center gap-0.5 transition"><i class="fa-brands fa-ethereum text-sm"></i><span>ETH</span></button>
+                    <button type="button" data-depcoin="BTC" class="dep-coin-btn py-2 px-1.5 rounded-xl text-xs font-extrabold bg-navyDeep text-slate-400 hover:text-white border border-navyBorder flex flex-col items-center gap-0.5 transition"><i class="fa-brands fa-bitcoin text-sm"></i><span>BTC</span></button>
+                    <button type="button" data-depcoin="SOL" class="dep-coin-btn py-2 px-1.5 rounded-xl text-xs font-extrabold bg-navyDeep text-slate-400 hover:text-white border border-navyBorder flex flex-col items-center gap-0.5 transition"><i class="fa-solid fa-sun text-sm"></i><span>SOL</span></button>
+                    <button type="button" data-depcoin="USDT" class="dep-coin-btn py-2 px-1.5 rounded-xl text-xs font-extrabold bg-navyDeep text-slate-400 hover:text-white border border-navyBorder flex flex-col items-center gap-0.5 transition"><i class="fa-solid fa-dollar-sign text-sm"></i><span>USDT</span></button>
+                </div>
+            </div>
+            <div class="mb-3">
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Step 2 — Select Network</span>
+                <div id="dep-network-options" class="grid grid-cols-2 gap-1.5"></div>
+            </div>
+            <div class="sub-surface rounded-2xl p-3.5 flex flex-col items-center text-center space-y-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-gold">Step 3 — Official Deposit QR & Address</span>
+                <div id="deposit-qr-box" class="p-2 bg-white rounded-xl shadow-md"></div>
+                <p id="dep-network-label" class="text-[11px] font-semibold text-cyan-200">Ethereum (ERC-20)</p>
+                <div class="w-full bg-navyDeep border border-navyBorder rounded-xl p-2 flex items-center justify-between gap-2">
+                    <code id="deposit-address-text" class="text-[11px] font-mono text-gold break-all text-left select-all">0x1A956F8D95A2F1798C235c2574E15b6886Db8706</code>
+                    <button type="button" id="btn-copy-deposit" class="px-2.5 py-1.5 rounded-lg bg-cyanPulse text-navyDeep font-extrabold text-xs shrink-0 hover:brightness-110 transition"><i class="fa-regular fa-copy mr-1"></i> Copy</button>
+                </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-navyBorder space-y-2.5">
+                <div class="grid grid-cols-2 gap-2">
+                    <div><label class="block text-[10px] font-bold text-slate-400 mb-1">Deposit Amount (USDT Equiv.)</label><input type="number" id="dep-credit-amt" value="500" min="10" class="w-full bg-navyDeep border border-navyBorder rounded-xl px-2.5 py-2 text-xs font-mono font-bold text-white focus:outline-none focus:border-gold"></div>
+                    <div><label class="block text-[10px] font-bold text-slate-400 mb-1">TxID / Sender Reference</label><input type="text" id="dep-txid-input" placeholder="e.g. 0x94a8...f31c" class="w-full bg-navyDeep border border-navyBorder rounded-xl px-2.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-gold"></div>
+                </div>
+                <button type="button" id="btn-submit-deposit-request" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emeraldBull to-teal-500 text-navyDeep font-extrabold text-xs hover:brightness-110 transition shadow-md"><i class="fa-solid fa-paper-plane mr-1.5"></i> Submit Deposit Verification</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: CONVERT -->
+    <div id="convert-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-5 border border-gold/30 relative space-y-4">
+            <div class="flex items-center justify-between">
+                <button type="button" data-close="convert-modal" class="w-8 h-8 rounded-xl bg-navySub text-slate-300 hover:text-white flex items-center justify-center"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+                <span class="text-xs font-bold text-gold">0% Fee Instant Swap</span>
+            </div>
+            <div><h3 class="text-base font-extrabold text-white">Convert & Hold Crypto Assets</h3><p class="text-xs text-slate-400">Converted coins are held in My Assets and move live with market prices</p></div>
+            <div class="sub-surface rounded-xl p-3">
+                <div class="flex justify-between text-[11px] text-slate-400 mb-1"><span>From</span><span>Available: <strong id="conv-avail-lbl" class="text-white font-mono">0.00 USDT</strong></span></div>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="conv-input-amt" value="100" class="w-full bg-transparent text-lg font-mono font-extrabold text-white focus:outline-none">
+                    <select id="conv-from-sel" class="bg-navyDeep border border-navyBorder rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-white"><option value="USDT">USDT</option><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="SOL">SOL</option><option value="XRP">XRP</option><option value="BNB">BNB</option></select>
+                </div>
+            </div>
+            <div class="flex justify-center -my-2 relative z-10"><button type="button" id="btn-swap-convert" class="w-9 h-9 rounded-full bg-gold text-navyDeep flex items-center justify-center shadow-md hover:rotate-180 transition duration-300"><i class="fa-solid fa-arrow-down-up-across-line text-xs"></i></button></div>
+            <div class="sub-surface rounded-xl p-3">
+                <div class="flex justify-between text-[11px] text-slate-400 mb-1"><span>To (Live Market Holding)</span><span id="conv-rate-txt" class="font-mono text-cyanPulse">1 USDT ≈ 0.00002389 BTC</span></div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="conv-output-amt" readonly class="w-full bg-transparent text-lg font-mono font-extrabold text-emeraldBull focus:outline-none">
+                    <select id="conv-to-sel" class="bg-navyDeep border border-navyBorder rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-white"><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="SOL">SOL</option><option value="XRP">XRP</option><option value="BNB">BNB</option><option value="USDT">USDT</option></select>
+                </div>
+            </div>
+            <button type="button" id="btn-confirm-convert" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-navyDeep font-extrabold text-xs hover:brightness-110 transition">Confirm Conversion</button>
+        </div>
+    </div>
+
+    <!-- MODAL 4: WITHDRAW -->
+    <div id="withdraw-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-2xl max-w-md w-full p-5 border border-navyBorder relative space-y-4">
+            <div class="flex items-center justify-between">
+                <button type="button" data-close="withdraw-modal" class="w-8 h-8 rounded-xl bg-navySub text-slate-300 hover:text-white flex items-center justify-center"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+                <span class="text-xs font-mono text-emeraldBull">Avail: <strong id="wd-bal-lbl">$0.00</strong></span>
+            </div>
+            <h3 class="text-base font-extrabold text-white">Withdraw Crypto</h3>
+            <div><label class="block text-[11px] text-slate-400 mb-1">Network</label><select id="wd-net-sel" class="w-full bg-navyDeep border border-navyBorder rounded-xl px-3 py-2 text-xs text-white"><option value="ETH-ERC20">ETH / USDT (Ethereum ERC-20)</option><option value="BTC-SegWit">BTC (Bitcoin Native SegWit)</option><option value="SOL-Mainnet">SOL (Solana Mainnet)</option><option value="USDT-TRC20">USDT (TRON / TRC-20)</option></select></div>
+            <div>
+                <div class="flex items-center justify-between mb-1"><label class="block text-[11px] text-slate-400">Destination Wallet Address</label><button type="button" id="btn-wd-select-saved" class="text-[10px] font-bold text-cyanPulse hover:underline"><i class="fa-solid fa-address-book mr-1"></i> Select Saved Address</button></div>
+                <input type="text" id="wd-addr-inp" placeholder="Paste recipient wallet address" class="w-full bg-navyDeep border border-navyBorder rounded-xl px-3 py-2 text-xs font-mono text-white">
+            </div>
+            <div><label class="block text-[11px] text-slate-400 mb-1">Amount (USDT)</label><input type="number" id="wd-amt-inp" value="100" min="10" class="w-full bg-navyDeep border border-navyBorder rounded-xl px-3 py-2 text-xs font-mono font-bold text-white"></div>
+            <button type="button" id="btn-confirm-withdraw" class="w-full py-3 rounded-xl bg-cyanPulse text-navyDeep font-extrabold text-xs hover:brightness-110 transition">Submit Withdrawal Request</button>
+        </div>
+    </div>
+
+    <!-- Extracted Application Modules -->
+    <script src="./state.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
