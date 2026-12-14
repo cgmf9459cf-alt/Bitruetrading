@@ -5,25 +5,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bitrue Owner & Admin Dashboard</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .lock-wrap {
+      max-width: 400px;
+      margin: 48px auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .err-msg {
+      color: var(--red);
+      font-size: 0.85rem;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">A</div>
-      <div>
-        <strong>Bitrue Admin Panel</strong><span class="live-pill">OWNER</span>
-      </div>
-    </div>
-    <div class="top-controls">
-      <a class="cs-link" href="index.html">Open User App</a>
-      <button type="button" class="btn btn-dark" onclick="resetDemo()">Reset Demo</button>
-    </div>
-  </header>
+  <div id="adminLockScreen" class="lock-wrap">
+    <h2>🔒 Admin Access</h2>
+    <p class="muted" style="margin-top:6px;">Enter Owner Password to unlock dashboard.</p>
+    <label style="display:block;margin-top:14px;">
+      Password
+      <input id="adminPassInput" class="field" type="password" placeholder="Enter admin password" />
+    </label>
+    <div id="adminPassErr" class="err-msg"></div>
+    <button type="button" class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="unlockAdmin()">
+      Unlock Dashboard
+    </button>
+  </div>
 
-  <main id="adminAppRoot" class="main-wrap"></main>
+  <div id="adminProtectedShell" style="display:none;">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <strong>Bitrue Admin Panel</strong><span class="live-pill">OWNER</span>
+        </div>
+      </div>
+      <div class="top-controls">
+        <a class="cs-link" href="index.html">Open User App</a>
+        <button type="button" class="btn btn-dark" onclick="lockAdmin()">Lock</button>
+        <button type="button" class="btn btn-dark" onclick="resetDemo()">Reset Demo</button>
+      </div>
+    </header>
+
+    <main id="adminAppRoot" class="main-wrap"></main>
+  </div>
 
   <script src="state.js"></script>
   <script>
+    // Change this password to your own secret password before committing
+    const ADMIN_SECRET_PASS = "Bitrue@2026";
+    const ADMIN_AUTH_KEY = "bitrue_admin_unlocked_session";
+
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(ADMIN_AUTH_KEY) === "1";
+    }
+
+    function unlockAdmin() {
+      const val = document.getElementById("adminPassInput")?.value || "";
+      const errEl = document.getElementById("adminPassErr");
+      if (val === ADMIN_SECRET_PASS) {
+        sessionStorage.setItem(ADMIN_AUTH_KEY, "1");
+        if (errEl) errEl.textContent = "";
+        applyAuthGate();
+      } else {
+        if (errEl) errEl.textContent = "Incorrect password. Please try again.";
+      }
+    }
+
+    function lockAdmin() {
+      sessionStorage.removeItem(ADMIN_AUTH_KEY);
+      const passInput = document.getElementById("adminPassInput");
+      if (passInput) passInput.value = "";
+      applyAuthGate();
+    }
+
+    function applyAuthGate() {
+      const unlocked = isAdminUnlocked();
+      document.getElementById("adminLockScreen").style.display = unlocked ? "none" : "block";
+      document.getElementById("adminProtectedShell").style.display = unlocked ? "block" : "none";
+      if (unlocked) {
+        renderAdminPanel();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !isAdminUnlocked()) {
+        unlockAdmin();
+      }
+    });
+
     let adminData = loadState();
     let targetUserId = adminData.users[0]?.id || "USR-001";
 
@@ -143,6 +217,7 @@
     }
 
     function renderAdminPanel() {
+      if (!isAdminUnlocked()) return;
       adminData = loadState();
       const u = getTargetUser();
 
@@ -266,7 +341,7 @@
 
     window.addEventListener("bitrueStateUpdated", renderAdminPanel);
     window.addEventListener("storage", renderAdminPanel);
-    renderAdminPanel();
+    applyAuthGate();
   </script>
 </body>
 </html>
