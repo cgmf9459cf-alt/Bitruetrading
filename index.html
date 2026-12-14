@@ -1,54 +1,254 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bitrue — Global Crypto, Forex & DeFi Platform</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitrue | Global Crypto, Forex, Cloud Mining & DeFi Exchange</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- QRCode.js for scannable Deposit QR Codes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navyDeep: '#070B16',
+                        navyCard: '#0E1528',
+                        navySub: '#15203B',
+                        navyBorder: '#233258',
+                        gold: '#F59E0B',
+                        goldBright: '#FBBF24',
+                        emeraldBull: '#10B981',
+                        crimsonBear: '#F43F5E',
+                        cyanPulse: '#06B6D4',
+                        violetGlow: '#8B5CF6',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-main: #070B16;
+            --bg-card: rgba(14, 21, 40, 0.94);
+            --bg-sub: rgba(21, 32, 59, 0.96);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: #F8FAFC;
+            background-image:
+                radial-gradient(circle at 12% 6%, rgba(6, 182, 212, 0.16) 0%, transparent 38%),
+                radial-gradient(circle at 88% 10%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.10) 0%, transparent 45%);
+            background-attachment: fixed;
+            padding-bottom: 88px;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .sub-surface {
+            background: var(--bg-sub);
+            border: 1px solid rgba(99, 102, 241, 0.22);
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sub-surface:hover {
+            border-color: rgba(245, 158, 11, 0.52);
+            transform: translateY(-1px);
+        }
+
+        .hero-aurora {
+            background: linear-gradient(135deg, #0E1730 0%, #17153B 50%, #0D2538 100%);
+            border: 1px solid rgba(6, 182, 212, 0.32);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes orbitSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes orbitCounterSpin {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 16px rgba(6, 182, 212, 0.35); }
+            50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.55); }
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .orbit-ring-cw { animation: orbitSpin 26s linear infinite; }
+        .orbit-ring-cw .orbit-badge { animation: orbitCounterSpin 26s linear infinite; }
+        .orbit-ring-ccw { animation: orbitCounterSpin 34s linear infinite; }
+        .orbit-ring-ccw .orbit-badge { animation: orbitSpin 34s linear infinite; }
+        .glow-ring { animation: pulseGlow 3.5s ease-in-out infinite; }
+
+        .winners-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 38s linear infinite;
+        }
+        .winners-marquee-track:hover { animation-play-state: paused; }
+
+        .bottom-nav-bar {
+            background: rgba(9, 14, 28, 0.98);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
+        }
+
+        .bottom-tab-item { color: #94A3B8; transition: all 0.18s ease; }
+        .bottom-tab-item:hover { color: #F8FAFC; }
+        .bottom-tab-item.active { color: #F59E0B; }
+        .bottom-tab-item.active svg {
+            stroke: #F59E0B;
+            filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.45));
+        }
+
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #F59E0B;
+            cursor: pointer;
+            margin-top: -5.5px;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.75);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 5px;
+            background: #1E2942;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #070B16; }
+        ::-webkit-scrollbar-thumb { background: #233258; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
+    </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">B</div>
-      <div>
-        <strong>Bitrue</strong><span class="live-pill">LIVE</span>
-      </div>
-    </div>
+<body class="antialiased selection:bg-gold selection:text-navyDeep">
 
-    <div class="top-controls">
-      <select id="intlLangSelect" class="select-lang" aria-label="International Language">
-        <option value="en">English</option>
-        <option value="zh">简体中文</option>
-        <option value="ja">日本語</option>
-        <option value="ko">한국어</option>
-        <option value="es">Español</option>
-        <option value="fr">Français</option>
-        <option value="de">Deutsch</option>
-        <option value="vi">Tiếng Việt</option>
-      </select>
-      <a class="cs-link" href="https://t.me/Bitrueofficial01" target="_blank" rel="noopener noreferrer">
-        Customer Service
-      </a>
-    </div>
-  </header>
+    <!-- Toast Notification Container (Strictly pointer-events-none so it never blocks clicks) -->
+    <div id="toast-container" class="fixed top-16 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
-  <div id="broadcastBar" class="notice-bar"></div>
+    <!-- ===================================================================== -->
+    <!-- TOP HEADER BAR (No US Clock, No Back Arrow, International Languages)  -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 glass-card border-b border-cyanPulse/20">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            
+            <!-- Left: Bitrue Vivid Gradient Logo + Live Badge -->
+            <div class="flex items-center gap-2.5 sm:gap-4">
+                <button type="button" data-tab="home" class="flex items-center gap-2.5 text-left focus:outline-none">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyanPulse via-violetGlow to-gold p-[1.5px] glow-ring">
+                        <div class="w-full h-full bg-navyDeep rounded-[10.5px] flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L4 6.5V17.5L12 22L20 17.5V6.5L12 2Z" stroke="#FBBF24" stroke-width="2" stroke-linejoin="round"/>
+                                <path d="M8 10.5L12 8L16 10.5V14.5L12 17L8 14.5V10.5Z" fill="#06B6D4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-base sm:text-lg font-black tracking-tight bg-gradient-to-r from-white via-cyan-200 to-goldBright bg-clip-text text-transparent">Bitrue</span>
+                            <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-emeraldBull/20 text-emeraldBull border border-emeraldBull/35 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emeraldBull animate-ping"></span> LIVE
+                            </span>
+                        </div>
+                        <p class="text-[10px] text-cyan-300/80 hidden sm:block leading-none font-medium">Spot • Fixed-Time • Mining • DeFi</p>
+                    </div>
+                </button>
 
-  <div class="winners-bar">
-    <div id="usWinnersTrack" class="winners-track"></div>
-  </div>
+                <!-- Compact Live BTC Price Badge (~$41,850) -->
+                <button type="button" data-pair-jump="BTC/USDT" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navyDeep/90 border border-gold/30 hover:border-gold transition">
+                    <span class="text-[11px] font-bold text-gold">BTC/USDT</span>
+                    <span id="header-btc-price" class="text-xs font-mono font-extrabold text-white">$41,850.00</span>
+                    <span id="header-btc-chg" class="text-[10px] font-mono font-bold text-emeraldBull">+2.64%</span>
+                </button>
+            </div>
 
-  <main id="userAppRoot" class="main-wrap"></main>
+            <!-- Right: International Language Selector + Customer Service -->
+            <div class="flex items-center gap-2">
+                <div class="relative">
+                    <select id="language-selector" aria-label="Language" class="appearance-none bg-navyDeep hover:bg-navySub border border-navyBorder rounded-xl pl-2.5 pr-6 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus:border-gold cursor-pointer">
+                        <option value="en">🌐 English</option>
+                        <option value="zh">🇨🇳 简体中文</option>
+                        <option value="ja">🇯🇵 日本語</option>
+                        <option value="ko">🇰🇷 한국어</option>
+                        <option value="es">🇪🇸 Español</option>
+                        <option value="fr">🇫🇷 Français</option>
+                        <option value="de">🇩🇪 Deutsch</option>
+                        <option value="vi">🇻🇳 Tiếng Việt</option>
+                        <option value="ar">🇦🇪 العربية</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 absolute right-2 top-2.5 pointer-events-none"></i>
+                </div>
 
-  <nav class="bottom-bar" aria-label="User Navigation">
-    <button type="button" class="tab-btn active" data-tab="home">Home</button>
-    <button type="button" class="tab-btn" data-tab="market">Market</button>
-    <button type="button" class="tab-btn" data-tab="trade">Trade</button>
-    <button type="button" class="tab-btn" data-tab="history">History</button>
-    <button type="button" class="tab-btn" data-tab="account">Account</button>
-  </nav>
+                <a href="https://t.me/Bitrueofficial01" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#229ED9] via-cyanPulse to-sky-500 hover:brightness-110 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-lg shadow-cyanPulse/30 transition">
+                    <i class="fa-brands fa-telegram text-sm"></i>
+                    <span data-i18n="customer_service">Customer Service</span>
+                </a>
+            </div>
+        </div>
 
-  <script src="state.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+        <!-- LIVE CONTINUOUS SCROLLING US WINNERS TICKER -->
+        <div id="winners-ticker-bar" class="bg-gradient-to-r from-navyDeep via-[#111C38] to-navyDeep border-t border-cyanPulse/20 py-1.5 overflow-hidden">
+            <div id="us-winners-marquee" class="winners-marquee-track items-center gap-6 px-4 text-[11px]"></div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN 5-TAB WORKSPACE CONTAINER                                        -->
+    <!-- ===================================================================== -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4">
+
+        <!-- ================================================================= -->
+        <!-- VIEW 1: HOME TAB                                                  -->
+        <!-- ================================================================= -->
+        <section id="view-home" class="space-y-4">
+
+            <!-- Vivid Hero Banner with Orbiting Multi-Coin Stage + $0.00 Initial Balance -->
+            <div class="hero-aurora rounded-2xl p-4 sm:p-6 shadow-2xl">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    
+                    <div class="lg:col-span-6 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyanPulse/15 border border-cyanPulse/35 text-cyan-300 text-[11px] font-bold">
+                            <span class="w-2 h-2 rounded-full bg-emeraldBull animate-ping"></span>
+                            <span>Institutional Liquidity • Multi-Chain Custody • 24/7 Live Engine</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug" data-i18n="hero_title">
+                            Next-Generation Crypto, Forex & Cloud Mining Ecosystem
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="hero_sub">
+                            Deposit crypto assets, trade high-yield fixed-duration contracts, earn daily ASIC mining rewards, and access instant
