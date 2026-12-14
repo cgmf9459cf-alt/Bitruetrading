@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitrue Owner & Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <strong>Bitrue Admin Panel</strong><span class="live-pill">OWNER</span>
+      </div>
+    </div>
+    <div class="top-controls">
+      <a class="cs-link" href="index.html">Open User App</a>
+      <button type="button" class="btn btn-dark" onclick="resetDemo()">Reset Demo</button>
+    </div>
+  </header>
+
+  <main id="adminAppRoot" class="main-wrap"></main>
+
+  <script src="state.js"></script>
+  <script>
+    let adminData = loadState();
+    let targetUserId = adminData.users[0]?.id || "USR-001";
+
+    function syncAdmin() {
+      saveState(adminData);
+      renderAdminPanel();
+    }
+
+    function getTargetUser() {
+      return adminData.users.find((u) => u.id === targetUserId) || adminData.users[0];
+    }
+
+    function changeBalance(sign) {
+      const u = getTargetUser();
+      const amt = parseFloat(document.getElementById("admBalAmt")?.value || "0");
+      if (!u || isNaN(amt) || amt <= 0) return;
+      u.balanceUsdt = Math.max(0, Number(u.balanceUsdt) + sign * amt);
+      syncAdmin();
+    }
+
+    function setVip(level) {
+      const u = getTargetUser();
+      if (!u) return;
+      u.vipLevel = level;
+      syncAdmin();
+    }
+
+    function setAccountStatus(st) {
+      const u = getTargetUser();
+      if (!u) return;
+      u.status = st;
+      syncAdmin();
+    }
+
+    function setWinLose(mode) {
+      const u = getTargetUser();
+      if (!u) return;
+      u.winLoseControl = mode;
+      syncAdmin();
+    }
+
+    function decideRequest(reqId, decision) {
+      const req = adminData.requests.find((r) => r.id === reqId);
+      if (!req) return;
+      const u = adminData.users.find((item) => item.id === req.userId);
+      req.status = decision;
+
+      if (decision === "Approved" && u) {
+        if (req.type === "DEPOSIT" || req.type === "PROFIT") {
+          u.balanceUsdt = Number(u.balanceUsdt) + Number(req.amount || 0);
+        } else if (req.type === "WITHDRAWAL") {
+          u.balanceUsdt = Math.max(0, Number(u.balanceUsdt) - Number(req.amount || 0));
+        }
+      }
+      syncAdmin();
+    }
+
+    function savePlanRow(i) {
+      const sec = parseInt(document.getElementById("sec_" + i)?.value || "60", 10);
+      const minA = parseFloat(document.getElementById("min_" + i)?.value || "100");
+      const pct = parseFloat(document.getElementById("pct_" + i)?.value || "40");
+      if (sec > 0 && minA >= 0 && pct >= 0) {
+        adminData.tradeConfig.cryptoPlans[i] = { seconds: sec, minAmount: minA, profitPct: pct };
+        syncAdmin();
+      }
+    }
+
+    function saveSfPct() {
+      const pct = parseFloat(document.getElementById("sfPctInput")?.value || "65");
+      if (!isNaN(pct) && pct >= 0) {
+        adminData.tradeConfig.stockForexProfitPct = pct;
+        syncAdmin();
+      }
+    }
+
+    function saveAddr(coin) {
+      const net = document.getElementById("net_" + coin)?.value.trim();
+      const addr = document.getElementById("addr_" + coin)?.value.trim();
+      if (net && addr) {
+        adminData.depositAddresses[coin].network = net;
+        adminData.depositAddresses[coin].address = addr;
+        syncAdmin();
+      }
+    }
+
+    function publishNotice() {
+      const txt = document.getElementById("noticeInput")?.value.trim();
+      if (!txt) return;
+      adminData.broadcastNotice = txt;
+      syncAdmin();
+    }
+
+    function updateKyc(status) {
+      const u = getTargetUser();
+      if (!u) return;
+      u.kycStatus = status;
+      syncAdmin();
+    }
+
+    function sendSupportReply() {
+      const u = getTargetUser();
+      const txt = document.getElementById("supportReply")?.value.trim();
+      if (!u || !txt) return;
+      adminData.supportChats.push({
+        id: "CHAT-" + Date.now(),
+        userId: u.id,
+        sender: "Admin",
+        text: txt
+      });
+      syncAdmin();
+    }
+
+    function resetDemo() {
+      adminData = resetPlatformDemoState();
+      targetUserId = adminData.users[0].id;
+      renderAdminPanel();
+    }
+
+    function renderAdminPanel() {
+      adminData = loadState();
+      const u = getTargetUser();
+
+      document.getElementById("adminAppRoot").innerHTML = `
+        <section class="card">
+          <h2>🔧 User Management & Win/Lose Control</h2>
+          <select class="field" onchange="targetUserId=this.value;renderAdminPanel();">
+            ${adminData.users.map((item) => `
+              <option value="${item.id}" ${item.id === u.id ? "selected" : ""}>
+                ${item.id} · ${item.name} · $${Number(item.balanceUsdt).toFixed(2)} · ${item.status} · ${item.vipLevel}
+              </option>
+            `).join("")}
+          </select>
+
+          <div class="row-item">
+            <div>
+              <strong>${u.name} (${u.id})</strong>
+              <div class="muted">Balance: $${Number(u.balanceUsdt).toFixed(2)} | VIP: ${u.vipLevel} | Status: ${u.status} | Win/Lose: ${u.winLoseControl}</div>
+              <div class="muted">Holdings: BTC ${u.holdings.BTC}, ETH ${u.holdings.ETH}, SOL ${u.holdings.SOL} | Mining: ${u.miningPlans.join(", ")}</div>
+            </div>
+          </div>
+
+          <div class="row-item" style="flex-wrap:wrap;">
+            <input id="admBalAmt" class="field" style="max-width:150px;margin-top:0;" type="number" min="1" placeholder="USDT Amount" />
+            <button type="button" class="btn btn-long" onclick="changeBalance(1)">+ Add</button>
+            <button type="button" class="btn btn-short" onclick="changeBalance(-1)">- Deduct</button>
+            <button type="button" class="btn btn-gold" onclick="setAccountStatus('Blocked')">Block</button>
+            <button type="button" class="btn btn-short" onclick="setAccountStatus('Banned')">Ban</button>
+            <button type="button" class="btn btn-cyan" onclick="setAccountStatus('Active')">Unblock</button>
+          </div>
+
+          <div class="row-item" style="flex-wrap:wrap;">
+            <span>VIP Level:</span>
+            ${["VIP 0", "VIP 1", "VIP 2", "VIP 3", "VIP 5"].map((lv) => `
+              <button type="button" class="btn ${u.vipLevel === lv ? "btn-gold" : "btn-dark"}" onclick="setVip('${lv}')">${lv}</button>
+            `).join("")}
+          </div>
+
+          <div class="row-item" style="flex-wrap:wrap;">
+            <span>Win / Lose Outcome:</span>
+            <button type="button" class="btn ${u.winLoseControl === "WIN" ? "btn-long" : "btn-dark"}" onclick="setWinLose('WIN')">Force Win</button>
+            <button type="button" class="btn ${u.winLoseControl === "LOSE" ? "btn-short" : "btn-dark"}" onclick="setWinLose('LOSE')">Force Lose</button>
+            <button type="button" class="btn ${u.winLoseControl === "AUTO" ? "btn-cyan" : "btn-dark"}" onclick="setWinLose('AUTO')">Auto</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>💸 Transaction Control (Deposit / Withdrawal / Profit)</h2>
+          ${adminData.requests.length === 0 ? `<p class="muted" style="margin-top:8px;">No pending or past requests.</p>` : adminData.requests.map((r) => `
+            <div class="row-item" style="flex-wrap:wrap;">
+              <div>
+                <strong>${r.type} · ${r.asset} ($${Number(r.amount).toFixed(2)})</strong>
+                <div class="muted">User: ${r.userId} · Ref: ${r.txRef} · Status: <strong>${r.status}</strong></div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-long" onclick="decideRequest('${r.id}','Approved')">Approve</button>
+                <button type="button" class="btn btn-short" onclick="decideRequest('${r.id}','Rejected')">Reject</button>
+              </div>
+            </div>
+          `).join("")}
+        </section>
+
+        <section class="card">
+          <h2>⚙️ Trade Settings & Deposit Addresses</h2>
+          ${adminData.tradeConfig.cryptoPlans.map((p, i) => `
+            <div class="row-item" style="flex-wrap:wrap;">
+              <span>Sec: <input id="sec_${i}" class="field" style="width:76px;display:inline-block;margin-top:0;" type="number" value="${p.seconds}" /></span>
+              <span>Min $: <input id="min_${i}" class="field" style="width:96px;display:inline-block;margin-top:0;" type="number" value="${p.minAmount}" /></span>
+              <span>Profit %: <input id="pct_${i}" class="field" style="width:76px;display:inline-block;margin-top:0;" type="number" value="${p.profitPct}" /></span>
+              <button type="button" class="btn btn-cyan" onclick="savePlanRow(${i})">Save</button>
+            </div>
+          `).join("")}
+
+          <div class="row-item" style="flex-wrap:wrap;">
+            <span>Stock / Forex Profit %:</span>
+            <input id="sfPctInput" class="field" style="width:90px;margin-top:0;" type="number" value="${adminData.tradeConfig.stockForexProfitPct}" />
+            <button type="button" class="btn btn-cyan" onclick="saveSfPct()">Update</button>
+          </div>
+
+          ${Object.entries(adminData.depositAddresses).map(([coin, cfg]) => `
+            <div class="row-item" style="flex-wrap:wrap;">
+              <strong>${coin}</strong>
+              <input id="net_${coin}" class="field" style="width:140px;margin-top:0;" value="${cfg.network}" />
+              <input id="addr_${coin}" class="field" style="flex:1;min-width:200px;margin-top:0;" value="${cfg.address}" />
+              <button type="button" class="btn btn-gold" onclick="saveAddr('${coin}')">Update</button>
+            </div>
+          `).join("")}
+        </section>
+
+        <section class="card">
+          <h2>📢 Broadcast, KYC Verification & Support</h2>
+          <div class="row-item" style="flex-wrap:wrap;">
+            <input id="noticeInput" class="field" style="flex:1;min-width:220px;margin-top:0;" value="${adminData.broadcastNotice}" />
+            <button type="button" class="btn btn-cyan" onclick="publishNotice()">Broadcast</button>
+          </div>
+
+          <div class="row-item" style="flex-wrap:wrap;">
+            <div>
+              <strong>KYC Status: ${u.kycStatus}</strong>
+              <div class="muted">Docs: ${u.kycDocs.front || "-"}, ${u.kycDocs.back || "-"}, ${u.kycDocs.selfie || "-"}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-long" onclick="updateKyc('Approved')">Approve KYC</button>
+              <button type="button" class="btn btn-gold" onclick="updateKyc('Re-submit')">Re-submit</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <strong class="muted">Support Thread (${u.id})</strong>
+            ${adminData.supportChats.filter((m) => m.userId === u.id).map((m) => `
+              <div class="row-item"><span><strong>${m.sender}:</strong> ${m.text}</span></div>
+            `).join("")}
+            <div class="row-item" style="flex-wrap:wrap;">
+              <input id="supportReply" class="field" style="flex:1;min-width:200px;margin-top:0;" placeholder="Write reply to user..." />
+              <button type="button" class="btn btn-cyan" onclick="sendSupportReply()">Send Reply</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    window.addEventListener("bitrueStateUpdated", renderAdminPanel);
+    window.addEventListener("storage", renderAdminPanel);
+    renderAdminPanel();
+  </script>
+</body>
+</html>
